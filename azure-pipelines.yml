@@ -1,0 +1,31 @@
+trigger:
+- main
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+variables:
+  - group: terraform-secrets
+
+stages:
+
+- stage: Terraform_Init
+  jobs:
+  - job: Init
+    steps:
+    - script: terraform init
+      displayName: Init
+
+- stage: Terraform_Plan
+  jobs:
+  - job: Plan
+    steps:
+    - script: terraform plan
+      displayName: Plan
+
+- stage: Terraform_Apply
+  jobs:
+  - job: Apply
+    steps:
+    - script: terraform apply -auto-approve
+      displayName: Apply
