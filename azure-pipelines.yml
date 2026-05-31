@@ -14,7 +14,7 @@ stages:
   - job: Init
     steps:
     - script: terraform init
-      displayName: Init
+      displayName: Initi
 
 - stage: Terraform_Plan
   jobs:
